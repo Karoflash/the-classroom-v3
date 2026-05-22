@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Classroom</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;800&family=Rajdhani:wght@300;400;500;600;700&family=JetBrains+Mono:wght@300;400;500&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<div class="bg-grid"></div>
+<div class="bg-orb bg-orb-1"></div>
+<div class="bg-orb bg-orb-2"></div>
+<div class="bg-orb bg-orb-3"></div>
+
+<div class="particles-wrap" id="particles"></div>
+
+<header id="app-header">
+  <div class="header-logo">
+    <div class="logo-icon">✦</div>
+    <div class="logo-text">THE CLASSROOM</div>
+  </div>
+
+  <div class="header-right">
+    <div class="fb-badge connecting" id="fb-badge">
+      🔥 Ansluter...
+    </div>
+
+    <div class="api-status">
+      <div class="status-dot"></div>
+      <span>AI Online</span>
+    </div>
+  </div>
+</header>
+
+<main id="classroom-wrap">
+
+  <div class="room-title">
+    <div class="chalkboard">
+      <div class="chalkboard-text">VÄLJ DIN EXPERT</div>
+      <div class="chalkboard-sub">
+        · KLICKA PÅ EN ELEV FÖR ATT BÖRJA CHATTA ·
+      </div>
+    </div>
+  </div>
+
+  <div class="room-deco">
+    <span>◈ RAD A</span>
+    <span>────────────────────────</span>
+    <span>RAD B ◈</span>
+  </div>
+
+  <div class="classroom">
+
+    <div class="room-section">
+      <div class="section-label">
+        Klassrum — Välj din expert
+      </div>
+
+      <div class="desks-grid" id="desks-grid"></div>
+    </div>
+
+    <div class="room-section">
+
+      <div class="secret-section-label"
+           onclick="toggleSecret()"
+           id="secret-label">
+
+        <span>🔒</span>
+        <span>??? HEMLIGT HÖRN ???</span>
+
+        <span class="secret-hint">
+          — klicka om du vågar —
+        </span>
+      </div>
+
+      <div id="secret-desk-wrap">
+        <div class="desks-grid" id="secret-grid"></div>
+      </div>
+
+    </div>
+  </div>
+</main>
+
+<div id="chat-overlay" onclick="closeChat()"></div>
+
+<aside id="chat-panel">
+
+  <div class="chat-header">
+
+    <div class="chat-avatar" id="chat-avatar">?</div>
+
+    <div class="chat-header-info">
+
+      <div class="chat-header-name" id="chat-name">—</div>
+
+      <div class="chat-header-subject" id="chat-subject">—</div>
+
+      <div class="chat-status-text" id="chat-status-text">
+        Redo att svara
+      </div>
+    </div>
+
+    <div class="chat-header-btns">
+
+      <button class="hbtn clear"
+              onclick="clearHistory()"
+              title="Rensa historik">
+
+        🗑️
+      </button>
+
+      <button class="hbtn" onclick="closeChat()">
+        ✕
+      </button>
+
+    </div>
+  </div>
+
+  <div class="chat-messages" id="chat-messages"></div>
+
+  <div class="chat-input-area"
+       id="chat-input-area"
+       style="display:none">
+
+    <div class="quick-prompts" id="quick-prompts"></div>
+
+    <div class="chat-input-row">
+
+      <div class="chat-input-wrap">
+
+        <textarea
+          class="chat-input"
+          id="chat-input"
+          placeholder="Skriv din fråga här..."
+          rows="1"
+          onkeydown="handleInputKey(event)"
+          oninput="autoResize(this)">
+        </textarea>
+
+        <div class="input-hint">
+          Enter = skicka · Shift+Enter = ny rad
+        </div>
+
+      </div>
+
+      <button class="btn-send"
+              id="btn-send"
+              onclick="sendMessage()">
+
+        ➤
+      </button>
+
+    </div>
+  </div>
+</aside>
+
+<div class="toast" id="toast"></div>
+
+<script type="module" src="firebase.js"></script>
+<script src="app.js"></script>
+
+</body>
+</html>
